@@ -104,7 +104,7 @@ export struct ImageKnifeComponent {
       .onComplete(this.imageKnifeOption.onComplete)
       .onSizeChange((oldValue: SizeOptions, newValue: SizeOptions) => {
         this.currentWidth = newValue.width as number
-        this.currentHeight = newValue.height as number
++        this.currentHeight = newValue.height as number
         this.lastWidth = oldValue.width as number
         this.lastHeight = oldValue.height as number
         if (this.currentWidth <= 0 || (this.objectFit !== ImageFit.Auto && this.currentHeight <= 0)) {
@@ -210,3 +210,5 @@ export struct ImageKnifeComponent {
   }
 }
 ```
+
+### 然后在组件中引入这个ImageKnifeComponent使用就可以了
