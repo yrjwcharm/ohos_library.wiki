@@ -93,31 +93,31 @@ struct SingleFileDownload {
   }
   @Local data: ResponseData[] = [];
   async aboutToAppear() {
-    this.loadData();
+     this.loadData();
     getContext().eventHub.on('reQuery',()=>{
       this.loadData();
     })
-    DownloadManager.addListener(DownloadManager.eventName,(downloadInfo:FileDownloader)=>{
-      console.log('更新回调',downloadInfo.downloadSize)
-      //进度监听更新回调 ,无需改变数组应用，直接更改新item 必要属性值，实现局部刷新
+     DownloadManager.addListener(DownloadManager.eventName,(downloadInfo:FileDownloader)=>{
+       console.log('更新回调',downloadInfo.downloadSize)
+       //进度监听更新回调 ,无需改变数组应用，直接更改新item 必要属性值，实现局部刷新
       this.data?.forEach((item)=>{
-        if(item.downloadId===downloadInfo.downloadId){
-          item.taskId = downloadInfo.taskId;
-          item.filePath = downloadInfo.filePath;
-          item.fileName =downloadInfo.fileName;
-          item.downloadSize = downloadInfo.downloadSize;
-          item.fileSize = downloadInfo.fileSize;
-          item.isBackgroundPause =downloadInfo.isBackgroundPause;
-          item.exitFrequency = downloadInfo.exitFrequency;
-          item.status = downloadInfo.status;
-          item.begins = downloadInfo.begins;
-        }
-      })
-    })
+         if(item.downloadId===downloadInfo.downloadId){
+             item.taskId = downloadInfo.taskId;
+             item.filePath = downloadInfo.filePath;
+             item.fileName =downloadInfo.fileName;
+             item.downloadSize = downloadInfo.downloadSize;
+             item.fileSize = downloadInfo.fileSize;
+             item.isBackgroundPause =downloadInfo.isBackgroundPause;
+             item.exitFrequency = downloadInfo.exitFrequency;
+             item.status = downloadInfo.status;
+             item.begins = downloadInfo.begins;
+         }
+       })
+     })
     //完善在无网络情况下，下载任务暂停，并且恢复网络后继续下载
     GTNetworkUtil.register(this.networkCallback)
   }
-  //TODO tips: 下载失败，首先检查fileUrl是否可以正常访问，或者浏览器是否可以正常在线下载
+  //TODO tips: 下载失败，首先检查fileUrl是否可以正常访问，或者浏览器是否可以正常在线下载，视频测试地址请从这里复制 https://588ku.com/video/?hd=22&sem=4&bd_vid=9306126209292905998
   async loadData(){
     try {
       // TODO 假设从网络获取JSON数据的格式为 "[{\"classNumber\":\"76432121445578293\",\"className\":\"第一章 第一讲：At the Airport在机场\",\"fileUrl\":\"http://dal-video.wenzaizhibo.com/ff5ba32d9239ba38487b70edf72f095c/68b1a884/00-x-upload/video/205971345_ae77bc38ae8b689a5a534e51b3153c8b_Kg3W8sai.mp4\"}]"
@@ -166,7 +166,7 @@ struct SingleFileDownload {
     DownloadManager.removeListener(DownloadManager.eventName)
     getContext().eventHub.off('reQuery');
   }
-  getStatus(status:number|undefined){
+   getStatus(status:number|undefined){
     switch (status){
       case DownloadStatus.COMPLETED:
         return '下载完成'
@@ -176,8 +176,8 @@ struct SingleFileDownload {
         return '下载失败'
       case DownloadStatus.RUNNING:
         return '下载中'
-      default :
-        return '下载'
+     default :
+       return '下载'
     }
   }
   @Builder imageAnimator(item:ResponseData){
@@ -225,69 +225,69 @@ struct SingleFileDownload {
   build() {
     Column() {
       Stack({alignContent:Alignment.TopStart}){
-        ForEach(this.data,(item:ResponseData)=>{
-          Flex({
-            direction:FlexDirection.Row,
-            alignItems:ItemAlign.Center,
-            justifyContent:FlexAlign.SpaceBetween
-          }) {
+       ForEach(this.data,(item:ResponseData)=>{
+         Flex({
+           direction:FlexDirection.Row,
+           alignItems:ItemAlign.Center,
+           justifyContent:FlexAlign.SpaceBetween
+         }) {
             Row(){
               Text(item?.className).fontSize(16).fontWeight(FontWeight.Bold)
             }.layoutWeight(1)
-            if(item.status===DownloadStatus.COMPLETED){
-              Image($r('app.media.ic_download_completed')).width(24).height(24)
-            }else if(item.status===DownloadStatus.RUNNING) {
+           if(item.status===DownloadStatus.COMPLETED){
+             Image($r('app.media.ic_download_completed')).width(24).height(24)
+           }else if(item.status===DownloadStatus.RUNNING) {
               this.imageAnimator(item);
-            }else if(item.status===DownloadStatus.FAILED){
-              Image($r('app.media.ic_download_fail')).width(24).height(24)
-            }else if(item.status===DownloadStatus.PAUSE){
-              Image($r('app.media.ic_download_start')).width(24).height(24)
-            }
-          }.width('100%')
-            .height(44)
-            .onClick(async ()=>{
-              if (item?.status === DownloadStatus.RUNNING) { //下载中---->点击触发取消下载【删除下载】
-                let number =  await DownloaderUtil.delete(item.userId,item.downloadId);
-                if(number>0){
-                  this.loadData();
-                }
-              } else if (item?.status === DownloadStatus.FAILED) { //下载失败----> 重新下载
-                DownloaderUtil.downloadFile(item);
-              } else if (item?.status === DownloadStatus.PAUSE) { //下载暂停----->代表要恢复下载
-                await DownloaderUtil.resume(item);
-              } else if(item.status===DownloadStatus.COMPLETED) { //下载完成 ---->去播放
-                router.pushUrl({
-                  url: 'pages/VideoPlayerPage',
-                  params:{url:'file:///'+item.filePath+'/'+item.fileName,}
-                })
-              }else{ //未下载 -->去下载
-                promptAction.showToast({
-                  message:'开始下载',
-                })
-                DownloaderUtil.downloadFile(item);
-              }
-            })
-            .padding({
-              left: 16,
-              right: 16
-            })
-            .margin({
-              top: 32
-            })
-        })
+           }else if(item.status===DownloadStatus.FAILED){
+             Image($r('app.media.ic_download_fail')).width(24).height(24)
+           }else if(item.status===DownloadStatus.PAUSE){
+             Image($r('app.media.ic_download_start')).width(24).height(24)
+           }
+         }.width('100%')
+         .height(44)
+         .onClick(async ()=>{
+           if (item?.status === DownloadStatus.RUNNING) { //下载中---->点击触发取消下载【删除下载】
+             let number =  await DownloaderUtil.delete(item.userId,item.downloadId);
+             if(number>0){
+               this.loadData();
+             }
+           } else if (item?.status === DownloadStatus.FAILED) { //下载失败----> 重新下载
+             DownloaderUtil.downloadFile(item);
+           } else if (item?.status === DownloadStatus.PAUSE) { //下载暂停----->代表要恢复下载
+             await DownloaderUtil.resume(item);
+           } else if(item.status===DownloadStatus.COMPLETED) { //下载完成 ---->去播放
+               router.pushUrl({
+                 url: 'pages/VideoPlayerPage',
+                 params:{url:'file:///'+item.filePath+'/'+item.fileName,}
+               })
+           }else{ //未下载 -->去下载
+             promptAction.showToast({
+               message:'开始下载',
+             })
+             DownloaderUtil.downloadFile(item);
+           }
+         })
+         .padding({
+           left: 16,
+           right: 16
+         })
+         .margin({
+           top: 32
+         })
+       })
       }.layoutWeight(1)
       Button('查看下载').type(ButtonType.Capsule).onClick(()=>{
-        router.pushUrl({
-          url:'pages/single/DownloadManagerPage',
-          params:{
-            data:this.data,
-            userId:this.userId
-          }
-        })
+          router.pushUrl({
+            url:'pages/single/DownloadManagerPage',
+            params:{
+              data:this.data,
+              userId:this.userId
+            }
+          })
       }).backgroundColor(Color.Red)
     }
     .height('100%')
-      .width('100%')
+    .width('100%')
   }
 }
 ```
