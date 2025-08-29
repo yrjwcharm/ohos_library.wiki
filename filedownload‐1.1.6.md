@@ -295,7 +295,7 @@ struct SingleFileDownload {
 #### 下载观看Demo演示效果--无网络情况下恢复网络后继续保持下载
 [点击下载视频](https://github.com/yrjwcharm/ohos_library/raw/refs/heads/feature/ohos/fileDownload/demo/demo_2.mp4)
 
-#### 更多详细用法请查看 https://github.com/yrjwcharm/ohos_library/tree/feature/ohos/fileDownload
+#### 更多1.1.6详细用法请下载查看 <https://github.com/yrjwcharm/ohos_library/releases/tag/v1.1.6>
 
 #### 鸿蒙技术交流QQ群：783867484
 
