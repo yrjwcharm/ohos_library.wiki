@@ -120,7 +120,7 @@ struct SingleFileDownload {
     //完善在无网络情况下，下载任务暂停，并且恢复网络后继续下载
     GTNetworkUtil.register(this.networkCallback)
   }
-  //TODO tips: 下载失败，首先检查url是否可以正常访问，或者浏览器是否可以正常在线下载 测试地址：https://588ku.com/video/?hd=22&sem=4&bd_vid=9306126209292905998 从这里复制视频地址验证
+   //TODO tips: 下载失败，首先检查fileUrl是否可以正常访问，或者浏览器是否可以正常在线下载，视频测试地址请从这里复制 https://588ku.com/video/?hd=22&sem=4&bd_vid=9306126209292905998
   async loadData(){
     // TODO 假设从网络获取数据数据结构为: response=[{classNumber:'76432121445578293',className:'第一章 第一讲：At the Airport在机场'}]
     //转换数据结构response时接口类型必须要继承 extends IFileDownloader IFileDownloader接口类型初始化至少包含三个字段userId ,downloadId,url userId登录用户的userId
